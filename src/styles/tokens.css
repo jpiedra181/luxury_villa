@@ -1,0 +1,32 @@
+/* self-hosted, Latin subset (OFL): no third party, no render-blocking stylesheet */
+@font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces.woff2') format('woff2'); font-weight: 300 400; font-display: swap; }
+@font-face { font-family: 'Inter Tight'; src: url('/fonts/inter-tight.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/plex-mono.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --limestone: #ece6dc;
+  --bone: #f7f4ee;
+  --charcoal: #1b1a18;
+  --amber: #e8a04a;
+  /* amber for text / focus rings on light surfaces (≥ 4.5:1 on bone; --amber is ~2:1 there) */
+  --amber-ink: #94560f;
+  --night: #0e1726;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-text: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --fs-xs: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --fs-sm: clamp(0.88rem, 0.85rem + 0.15vw, 0.95rem);
+  --fs-md: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+  --fs-lg: clamp(1.3rem, 1.1rem + 0.9vw, 1.9rem);
+  --fs-xl: clamp(2rem, 1.4rem + 2.6vw, 3.6rem);
+  --fs-stop: clamp(2.3rem, 1.5rem + 3.6vw, 5.2rem);
+  --fs-hero: clamp(3rem, 1.2rem + 7.6vw, 8.6rem);
+
+  --space: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* (there was a day / night theme swapped on the root here; nothing painted with it any more, and every swap, at sunset, restyled the whole page) */
+  --ink: var(--charcoal);
+}

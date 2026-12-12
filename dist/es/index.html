@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Villa Meridiana — Se vende un día</title>
+  <meta name="description" content="Se vende un día. La casa va incluida. Recorre Villa Meridiana en 3D, del primer sol a la última lámpara. Proyecto conceptual de Javier Piedra." />
+  <meta name="author" content="Javier Piedra" />
+  <meta name="theme-color" content="#0a0c14" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- canonical, og:url, og:image and hreflang become absolute at build time: SITE=https://… npm run build (vite.config.ts) -->
+  <link rel="canonical" href="/es/"  />
+  <link rel="alternate" hreflang="en" href="/"  />
+  <link rel="alternate" hreflang="es" href="/es/"  />
+  <link rel="alternate" hreflang="x-default" href="/"  />
+  <meta property="og:title" content="Villa Meridiana — Se vende un día" />
+  <meta property="og:description" content="Se vende un día. La casa va incluida. Recorre Villa Meridiana en 3D, del primer sol a la última lámpara. Proyecto conceptual de Javier Piedra." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Villa Meridiana" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Amanece: un sol enorme sale detrás de la villa, una maqueta blanca entre árboles desnudos en una ladera mediterránea." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin  />
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin  />
+
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="/og-es.jpg" />
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+  <script type="module" crossorigin src="/assets/main-Dgz0HhxN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-DaErab9L.css">
+  <script>if(!/[?&]static\b/.test(location.search))for(const h of ["/assets/app-B_Ok4zpD.js","/assets/three-DCbIJ9E4.js","/assets/vendor-BbxfMyKP.js"]){const l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=h;document.head.append(l)}</script>
+</head>
+<body>
+    <nav class="skips" aria-label="Atajos"><a class="skip" href="#finale">Ir a reservar visita</a><a class="skip" href="?static">Versión sin 3D (texto y fotos)</a></nav>
+  <!-- the wait is the first scene (ui/loader.ts); the headline below is already in the page -->
+  <div id="loader">
+    <canvas id="sunrise" aria-hidden="true"></canvas>
+    <div class="ld__ui">
+      <div class="ld__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Amaneciendo"><i class="ld__bar"></i></div>
+      <p class="ld__text" aria-hidden="true"><span>Amaneciendo</span> <b class="ld__pct">0 %</b></p>
+      <a class="ld__slow" href="?static" hidden>¿Tarda demasiado? Ver la casa en fotos</a>
+    </div>
+  </div>
+  <div id="nogl" hidden></div>
+  <!-- the canvas is decorative: every room's content is in the cards (and in the version without 3D) -->
+  <div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+  <div id="overlay">
+    <!-- the graphic system of the stops (ui/cards.ts): the grid, the noon line, the living room's sheet, the hour at the front door -->
+    <div class="grid" aria-hidden="true"></div><i class="mer" aria-hidden="true"></i>
+    <svg class="veil" id="veil" aria-hidden="true"></svg>
+    <div class="thr" id="threshold" aria-hidden="true"></div>
+    <!-- the living plan (ui/plan.ts): between two stops, the plan of the walk; open, the plan in the place of the copy -->
+    <div class="plan" id="plan" aria-hidden="true"></div>
+    <section class="atlas" id="atlas" aria-label="Plano de la casa" hidden>
+      <div class="atlas__stage"><div class="atlas__map"></div></div>
+      <div class="atlas__info"><p class="atlas__idx"></p><h2 aria-live="polite"></h2><p class="atlas__txt"></p><button type="button" class="btn btn--solid atlas__go"><span>Llévame allí</span></button><button type="button" class="link atlas__close">Cerrar el plano</button></div>
+    </section>
+    <header class="top" id="top">
+      <a class="logo" href="#hero" aria-label="Villa Meridiana, volver al inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path class="logo__sun" d="M8.5 21a7.5 7.5 0 0 1 15 0" /><path class="logo__line" d="M2.5 21h27M16 5.5v4" /></svg>
+        <span>Meridiana</span>
+      </a>
+      <div class="top__end"></div>
+    </header>
+    <main id="main">
+      <section class="hero" id="hero">
+        <h1>Se vende un día.</h1>
+        <p class="hero__sub">La casa va incluida.</p>
+        <div class="hero__go"><button type="button" class="btn btn--solid cue"><span>Entrar en la casa</span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v11M1.5 8 6 12.5 10.5 8" /></svg></button><span class="hero__hint" aria-hidden="true">o desliza</span></div>
+      </section>
+      <div id="cards"></div>
+      <section class="finale" id="finale"></section>
+    </main>
+    <nav class="rooms" id="rooms" aria-label="Estancias de la casa"></nav>
+    <div class="dial" id="dial" role="region" aria-label="Hora del día"></div>
+  </div>
+  <div id="track" aria-hidden="true"></div>
+  <noscript><style>.ld__ui,.hero__go{display:none!important}:root:not([data-ready]) .hero__sub{opacity:1!important;transform:none!important}</style><p class="noscript">La visita en 3D necesita JavaScript y WebGL 2.</p></noscript>
+
+</body>
+</html>

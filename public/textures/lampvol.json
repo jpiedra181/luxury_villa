@@ -1,0 +1,1 @@
+{"dims": [85, 13, 62], "min": [-20.9502, 0.0, -18.7377], "size": [42.5, 6.5, 31.0], "scale": 0.3949910515845393, "encoding": "v = scale * t^2 (irradiance/pi, lm_lamps units)", "faces": ["+x", "-x", "+y", "-y", "+z", "-z"], "samples": 2048, "layout": "planes g, r-g, b-g; faces; delta along z"}

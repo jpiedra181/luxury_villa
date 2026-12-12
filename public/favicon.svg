@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Meridiana: the sun on the horizon and the noon line of a sundial -->
+  <rect width="64" height="64" rx="14" fill="#1B1A18"/>
+  <path d="M17 42a15 15 0 0 1 30 0" fill="none" stroke="#E8A04A" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M8 42h48M32 11v8" fill="none" stroke="#F7F4EE" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

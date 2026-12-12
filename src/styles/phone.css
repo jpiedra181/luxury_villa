@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #0e1726; }
+#sky { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; color: #f7f4ee; font-family: Georgia, serif; text-align: center; }
+#state, #tip { position: absolute; left: 0; right: 0; margin: 0; font: 500 0.8rem/1.4 ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; text-shadow: 0 1px 12px rgb(0 0 0 / 0.5); }
+#state { top: calc(env(safe-area-inset-top) + 1.6rem); }
+#tip { bottom: calc(env(safe-area-inset-bottom) + 2rem); opacity: 0.8; transition: opacity 0.4s; }
+#sky.is-drag #tip { opacity: 0; }
+#clock { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 5rem); font-size: 5.2rem; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+#sun { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fffaf0, #ffd595 55%, #e8a04a); box-shadow: 0 0 60px 18px rgb(255 200 120 / 0.7), 0 0 200px 60px rgb(232 160 74 / 0.4); transition: box-shadow 0.4s; will-change: transform; }
+#sky.is-drag #sun { box-shadow: 0 0 80px 30px rgb(255 210 140 / 0.85), 0 0 260px 90px rgb(232 160 74 / 0.5); }
+#sun[data-night='true'] { background: radial-gradient(circle at 34% 40%, #f7f4ee, #cfd8e6 60%, #9fb0c8); box-shadow: 0 0 60px 12px rgb(200 215 240 / 0.45); }

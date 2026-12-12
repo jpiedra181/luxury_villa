@@ -1,0 +1,162 @@
+import { en, type Content, type Stop } from './en';
+
+/**
+ * Spanish copy (Spain, informal "tú"): written, not translated. Only text lives here: stop ids and times come from en.ts. Numbers
+ * follow Spanish convention (decimal comma; four-digit figures without separator, RAE).
+ */
+type StopText = Pick<Stop, 'name' | 'title' | 'body' | 'alt' | 'kpis'>;
+
+const stops: Record<string, StopText> = {
+  arrival: {
+    name: 'Fachada', title: 'El sol llega antes que tú.',
+    body: 'No hay columnas. No hay leones de piedra. Si quieres impresionar al vecino, hay casas mejores. Ah, y a las 09:26 el muro hace algo. Un minuto. No decimos qué.',
+    kpis: [{ label: 'Superficie', value: '479 m²' }, { label: 'Parcela', value: '2900 m²' }, { label: 'Precio', value: '4,85 M€' }],
+    alt: 'La fachada sur con el primer sol: dos plantas bajo una cubierta plana, una ventana corrida, celosías de madera y un pabellón facetado de madera delante.',
+  },
+  living: {
+    name: 'Salón', title: 'Vas a llegar tarde.',
+    body: 'Cinco minutos con el café, dirás. Serán cuarenta. Dos paredes son de cristal y el jardín no tiene prisa.',
+    kpis: [{ label: 'Salón', value: '37 m²' }, { label: 'Cristal', value: '11,7 m' }],
+    alt: 'El salón con luz de mañana: una mesa baja de madera y una butaca de cuero sobre una alfombra clara, con cristaleras altas hacia la terraza y el jardín.',
+  },
+  pool: {
+    name: 'Piscina', title: 'Veinte metros de excusa.',
+    body: 'Dirás que es para hacer deporte. El primer día, puede. El segundo ya sabrás para qué sirve flotar.',
+    kpis: [{ label: 'Largo', value: '20 m' }, { label: 'Fondo', value: '2 m' }],
+    alt: 'La piscina a mediodía: agua turquesa con un borde de piedra clara, tumbonas y mesas a lo largo de la terraza y el pabellón de madera al fondo.',
+  },
+  kitchen: {
+    name: 'Cocina', title: 'Aquí no se levanta nadie.',
+    body: 'Cuatro metros de piedra y ocho sillas. Quien cocina no se pierde la conversación. Quién friega ya lo habláis vosotros.',
+    kpis: [{ label: 'Isla', value: '4,4 m' }, { label: 'Sillas', value: '8' }],
+    alt: 'La cocina a media mañana: una isla larga de piedra con los fuegos integrados, armarios azul oscuro y suelo de madera en espiga, con la cristalera a la terraza a la derecha.',
+  },
+  terrace: {
+    name: 'Terraza', title: '«La última y nos vamos».',
+    body: 'A esta hora llega la sombra y alguien lo dice. No se va nadie.',
+    kpis: [{ label: 'Terraza', value: '95 m²' }, { label: 'Sol', value: '10 h 20' }],
+    alt: 'La terraza por la tarde: una mesa de comedor tras altas lamas verticales de madera, con jarrones de terracota en primer plano.',
+  },
+  golden: {
+    name: 'Atardecer', title: 'Veinte minutos.',
+    body: 'Es lo que dura. No se puede alargar, ni repetir, ni comprar suelto. Por eso va con una casa.',
+    kpis: [{ label: 'Puesta de sol', value: '19:48' }, { label: 'Vistas', value: 'Oeste' }],
+    alt: 'El atardecer desde el balcón de arriba: el sol bajo sobre los árboles del jardín, las cubiertas ajardinadas y las placas solares debajo, la piscina en luz ámbar.',
+  },
+  night: {
+    name: 'Noche', title: 'Desde fuera, da envidia.',
+    body: 'Menos mal que las llaves las tienes tú. Dieciséis zonas de luz. Ninguna te deslumbra.',
+    kpis: [{ label: 'Luz', value: '67 lámparas' }, { label: 'Zonas', value: '16' }],
+    alt: 'La villa de noche vista desde el jardín: interiores y terrazas iluminados, y la piscina brillando en azul.',
+  },
+  bedroom: {
+    name: 'Dormitorio', title: 'Y mañana, otra vez.',
+    body: 'Una lámpara. El jardín. Tu libro, por la misma página. A las 07:12 vuelve el sol, y no cobra.',
+    kpis: [{ label: 'Dormitorio', value: '26 m²' }, { label: 'Amanece', value: '07:12' }],
+    alt: 'El dormitorio principal de noche: una cama ancha con mantas de lino bajo una lámpara de tambor cálida, una butaca de cuero junto a la ventana y el jardín iluminado fuera.',
+  },
+};
+
+export const es: Content = {
+  title: 'Villa Meridiana — Se vende un día',
+  description: 'Se vende un día. La casa va incluida. Recorre Villa Meridiana en 3D, del primer sol a la última lámpara. Proyecto conceptual de Javier Piedra.',
+  brand: 'Villa Meridiana',
+  hero: {
+    time: en.hero.time,
+    eyebrow: 'Villa Meridiana',
+    title: 'Se vende un día.',
+    sub: 'La casa va incluida.',
+    cue: 'Entrar en la casa',
+    hint: 'o desliza',
+    alt: 'Amanece: un sol enorme sale detrás de la villa, una maqueta blanca entre árboles desnudos en una ladera mediterránea.',
+  },
+  finale: {
+    title: 'Esto ha sido un día. Los demás van incluidos.',
+    body: 'Sin folleto. Sin llamadas a la hora de comer. Una visita, a la hora que tú elijas.',
+    cta: 'Volver a empezar el día',
+    legal: 'Proyecto conceptual. Villa y precio ficticios.',
+    about: 'Versión sin 3D',
+  },
+  enquiry: {
+    eyebrow: 'Ven a verla',
+    name: 'tu nombre',
+    email: 'tu email',
+    light: 'Hora de la visita',
+    sentence: 'Soy {name}. Quiero ver la casa a las {hour}. Escribidme a {email}.',
+    hint: 'Elige la hora, o arrastra el sol.',
+    submit: 'Quiero verla a esta hora',
+    sending: 'Enviando',
+    errors: { name: 'Falta tu nombre.', email: 'Ese email no llega. Prueba así: ana@correo.es' },
+  },
+  demo: {
+    eyebrow: 'Ahora, la verdad',
+    title: 'La casa no existe.',
+    body: 'Y tu email no ha ido a ninguna parte. Lo que sí existe es {author}, que ha hecho todo esto para enseñar cómo se vende una casa antes de poner el primer ladrillo. Si vendes casas, ya sabes a quién escribir.',
+    note: 'Nada de lo que has escrito se ha enviado ni guardado.',
+    link: 'Ir a {site}',
+    close: 'Volver a la villa',
+  },
+  author: { name: 'Javier Piedra', url: 'https://jpiedra.com/', site: 'jpiedra.com' },
+  ui: {
+    stop: 'Estancia',
+    of: 'de',
+    prev: 'Estancia anterior',
+    next: 'Estancia siguiente',
+    loading: 'Amaneciendo',
+    door: 'Abriendo la puerta',
+    left: 'Quedan {t}',
+    slow: '¿Tarda demasiado? Ver la casa en fotos',
+    home: 'Villa Meridiana, volver al inicio',
+    rooms: 'Estancias de la casa',
+    visit: 'Reservar visita',
+    visitShort: 'Visita',
+    lang: 'Idioma',
+    soundOn: 'Activar el sonido',
+    soundOff: 'Quitar el sonido',
+    close: 'Cerrar',
+    skips: 'Atajos',
+    skip: 'Ir a reservar visita',
+    plain: 'Versión sin 3D (texto y fotos)',
+    back3d: 'Verla en 3D',
+    keys: 'Las flechas cambian de estancia; Inicio y Fin van a la primera y a la última.',
+    nogl: 'Este navegador no puede mostrar la visita en 3D (necesita WebGL 2), así que aquí tienes la casa en fotos. Un Chrome, Edge, Firefox o Safari reciente la muestra entera.',
+    error: 'La visita en 3D no ha podido arrancar en este dispositivo, así que aquí tienes la casa en fotos. Recargar la página puede ayudar.',
+    noscript: 'La visita en 3D necesita JavaScript y WebGL 2.',
+  },
+  dial: { group: 'Hora del día', label: 'Hora del día: arrastra el sol', hint: 'Arrastra el sol y cambia la luz', play: 'Ver pasar el día', stop: 'Parar', back: 'Volver a las {hour}' },
+  plan: {
+    open: 'Abrir el plano', close: 'Cerrar el plano', label: 'Plano de la casa', sun: '{t} de sol', none: 'Sin sol directo', span: 'de {a} a {b}', join: ' y ',
+    when: 'Entra {spans}.', go: 'Llévame allí', here: 'Sol aquí', pick: 'Elige una estancia',
+    note: 'Lo han calculado las sombras de la casa, no un comercial.', extra: { dining: 'Comedor', lounge: 'Estar' },
+  },
+  finishes: {
+    families: { wood: 'Madera', stone: 'Piedra', floor: 'Suelo' },
+    names: { wood: ['natural', 'quemada', 'curtida'], stone: ['caliza', 'pizarra', 'granito'], floor: ['roble', 'nogal', 'mármol crema'] },
+    verbs: { wood: ['Vuelve al natural', 'Quémala', 'Déjala al sol'], stone: ['Vuelve a la caliza', 'Ponla de pizarra', 'Ponla de granito'], floor: ['Vuelve al roble', 'Ponlo de nogal', 'Ponlo de mármol'] },
+    phrases: { wood: ['madera natural', 'madera quemada', 'madera curtida'], stone: ['caliza', 'pizarra', 'granito'], floor: ['suelo de roble', 'suelo de nogal', 'suelo de mármol'] },
+    watch: { wood: 'Verla pasar el día', stone: 'Verla pasar el día', floor: 'Verlo pasar el día' },
+    tonight: 'Esta noche', enquiry: 'Quiero verla con {list}.', and: ' y ',
+  },
+  colophon: {
+    link: 'Cómo está hecho', eyebrow: 'Colofón', title: 'Aquí solo hay dos cosas inventadas.',
+    body: 'El nombre y el precio. Lo demás está medido: los metros salen del modelo, las horas de sol de sus propias sombras, y la luz de cada hora de un sol que se mueve de verdad. Es un proyecto conceptual de {author}, hecho para enseñar cómo se vende una casa antes de poner el primer ladrillo.',
+    facts: [
+      { label: 'Modelo', value: '1,8 millones de triángulos' },
+      { label: 'Luz', value: '3 mapas horneados y un sol en directo' },
+      { label: 'Plano', value: '79 instantes de sol, trazados con rayos' },
+      { label: 'Acabados', value: '9, sin hornear dos veces' },
+      { label: 'Funciona en', value: 'un móvil, en 3 niveles de calidad' },
+    ],
+    credits: 'Modelo 3D: un asset de CGTrader, rehecho. Texturas: Poly Haven y ambientCG. Tipografía: Fraunces, Inter Tight e IBM Plex Mono. Hecho con Three.js, GSAP y Lenis.',
+    more: { label: 'Leer cómo está hecho, paso a paso', href: '/es/como-esta-hecho/' },
+  },
+  keep: { button: 'Hacer una foto', title: 'Tu foto', note: 'El enlace abre la villa justo aquí, con esta misma luz.', save: 'Descargar', share: 'Compartir', copy: 'Copiar enlace', copied: 'Enlace copiado' },
+  phone: {
+    button: 'Mueve el sol con tu móvil', title: 'Tu móvil es el sol',
+    body: 'Escanéalo con la cámara. Luego mueve el pulgar: la luz de la casa te sigue.',
+    waiting: 'Esperando un móvil…', joined: 'Conectado. El sol es tuyo.',
+  },
+  secret: { title: 'El muro firma su nombre', body: 'Un minuto al día, a las 09:26. Lo has encontrado.' },
+  lost: { title: 'Esta estancia no está en la casa.', body: 'Hemos mirado en el plano. Dos veces.', back: 'Volver a la puerta' },
+  stops: en.stops.map((s) => ({ ...s, ...stops[s.id] })),
+};
