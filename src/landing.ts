@@ -13,10 +13,9 @@ const PAGE: Record<LandingLang, string> = {
   en: 'https://jpiedra.com/en/3d-experiences/',
 };
 const CAMPAIGN = { utm_source: 'demo', utm_medium: 'referral', utm_campaign: 'luxury-villa' };
-const FORM = '#contact';
 
 export function landingUrl(lang: LandingLang, spot: LandingSpot): string {
-  return `${PAGE[lang]}?${new URLSearchParams({ ...CAMPAIGN, utm_content: spot })}${FORM}`;
+  return `${PAGE[lang]}?${new URLSearchParams({ ...CAMPAIGN, utm_content: spot })}`;
 }
 
 /** `href` (escaped for an HTML attribute) and the spot it is counted under, for a link written as a string */
