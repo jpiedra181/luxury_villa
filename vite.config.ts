@@ -6,6 +6,7 @@ import { es } from './src/content/es';
 import { makingEn } from './src/content/making.en';
 import { makingEs } from './src/content/making.es';
 import { makingBody, makingHead } from './src/making/page';
+import { ANALYTICS_HEAD } from './src/analytics';
 
 /** Both pages share src/head.html + src/page.html; the copy comes from src/content, so the first screen is real HTML.
  *  The making-of pages (making-of/, es/como-esta-hecho/) are written whole from src/making/page.ts and content/making.*.ts. */
@@ -60,7 +61,16 @@ function lostPage(): string {
   ].join('');
   const part = (c: typeof en, lang: string, href: string, h: string): string =>
     `<section lang="${lang}"><p class="n">404 · ${esc(c.brand)}</p><${h}>${esc(c.lost.title)}</${h}><p class="s">${esc(c.lost.body)}</p><a href="${href}">${esc(c.lost.back)}</a></section>`;
-  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<meta name="robots" content="noindex" />\n<title>404 — ${esc(en.brand)}</title>\n<meta name="theme-color" content="#1b1a18" />\n<link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n<style>${css}</style>\n</head>\n<body>\n<main>${part(en, 'en', '/', 'h1')}</main>\n${part(es, 'es', '/es/', 'h2')}\n</body>\n</html>\n`;
+  return `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<meta name="robots" content="noindex" />\n<title>404 — ${esc(en.brand)}</title>\n<meta name="theme-color" content="#1b1a18" />\n<link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n<style>${css}</style>\n${ANALYTICS_HEAD}\n</head>\n<body>\n<main>${part(en, 'en', '/', 'h1')}</main>\n${part(es, 'es', '/es/', 'h2')}\n</body>\n</html>\n`;
+}
+
+/** Umami (src/analytics.ts) in the head of every page of the build: the visit in both languages, the making-of pages and the phone's
+ *  remote (the 404 has it in its own string, lostPage). At the end of the head: the inline part still runs before any module. */
+function analytics(): Plugin {
+  return {
+    name: 'analytics',
+    transformIndexHtml: { order: 'post', handler: (html) => html.replace('</head>', () => `${ANALYTICS_HEAD}\n</head>`) },
+  };
 }
 
 /** robots.txt and sitemap.xml: written at build time because the sitemap needs the absolute address */
@@ -127,7 +137,7 @@ function phoneRelay(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [pages(), preloadTour(), phoneRelay(), crawlers()],
+  plugins: [pages(), preloadTour(), phoneRelay(), crawlers(), analytics()],
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 800,

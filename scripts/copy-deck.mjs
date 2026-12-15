@@ -26,7 +26,7 @@ walk(en, es, []);
 // the making-of page (content/making.*.ts): its chapters go by their hour
 const named = (m) => ({ ...m, chapters: Object.fromEntries(m.chapters.map((c) => [c.hour, { label: c.label, blocks: c.blocks }])) });
 walk({ making: named(makingEn) }, { making: named(makingEs) }, []);
-const GROUP = { title: 'Página', description: 'Página', brand: 'Página', hero: 'Portada', stops: 'Paradas', finale: 'Cierre', enquiry: 'Reserva', demo: 'Aviso tras la reserva', colophon: 'Colofón', author: 'Autor',
+const GROUP = { title: 'Página', description: 'Página', brand: 'Página', hero: 'Portada', stops: 'Paradas', finale: 'Cierre', enquiry: 'Reserva', demo: 'Aviso tras la reserva', colophon: 'Colofón', author: 'Autor', sig: 'Firma',
   ui: 'Interfaz', dial: 'Reloj de sol', plan: 'Planta viva', finishes: 'Materiales por hora', keep: 'Foto', phone: 'Sol en el móvil', secret: 'El minuto del muro', lost: 'Página no encontrada (404)', making: 'Cómo está hecho (making-of)' };
 const ORDER = ['Página', 'Portada', 'Paradas', 'Cierre', 'Reserva', 'Aviso tras la reserva', 'Colofón', 'Reloj de sol', 'Planta viva', 'Materiales por hora', 'Foto', 'Sol en el móvil', 'El minuto del muro', 'Interfaz', 'Autor', 'Página no encontrada (404)', 'Cómo está hecho (making-of)'];
 const by = new Map();

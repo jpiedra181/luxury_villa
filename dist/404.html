@@ -8,6 +8,52 @@
 <meta name="theme-color" content="#1b1a18" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>@font-face{font-family:'Fraunces';src:url('/fonts/fraunces.woff2') format('woff2');font-weight:300 400;font-display:swap}@font-face{font-family:'Inter Tight';src:url('/fonts/inter-tight.woff2') format('woff2');font-weight:400 600;font-display:swap}@font-face{font-family:'IBM Plex Mono';src:url('/fonts/plex-mono.woff2') format('woff2');font-weight:400 600;font-display:swap}*{box-sizing:border-box}html{background:#1b1a18;color:#f7f4ee}body{margin:0;min-height:100svh;display:grid;align-content:center;gap:clamp(2.5rem,7vh,5rem);padding:clamp(1.2rem,5vw,5rem);font:400 1.05rem/1.5 'Inter Tight',system-ui,sans-serif}p,h1,h2{margin:0}.n{font:500 .82rem 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:#e8a04a}h1,h2{font:300 clamp(2.2rem,1.2rem + 5vw,5.6rem)/1 'Fraunces',Georgia,serif;letter-spacing:-.02em;max-width:14ch;margin:.6rem 0 .8rem}main+section{border-top:1px solid rgb(247 244 238/.16);padding-top:clamp(2rem,6vh,4rem)}main+section h2{font-size:clamp(1.6rem,1rem + 3vw,3.4rem)}.s{color:#ffd3a0;margin-bottom:1.4rem}a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.3rem;border-radius:999px;background:#e8a04a;color:#1b1208;font-weight:500;text-decoration:none}a:hover{background:#ffd3a0}a:focus-visible{outline:2px solid #e8a04a;outline-offset:3px}</style>
+<script>
+  ;(function () {
+    try {
+      var q = location.search
+      if (/[?&]sin-estadisticas\b/.test(q)) localStorage.setItem("umami.disabled", "1")
+      if (/[?&]con-estadisticas\b/.test(q)) localStorage.removeItem("umami.disabled")
+    } catch (e) {}
+  })()
+  window.umamiBeforeSend = function (type, payload) {
+    if (navigator.webdriver) return false
+    if (/HeadlessChrome|Lighthouse|PageSpeed|PTST|GTmetrix|Pingdom|Speedcurve|Chrome-Lighthouse/i.test(navigator.userAgent)) return false
+    return payload
+  }
+  ;(function () {
+    var gestures = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"]
+    var counted = false
+    function count() {
+      if (counted) return
+      if (!window.umami) return void setTimeout(count, 250)
+      counted = true
+      window.umami.track()
+      window.__jpHuman = true
+      document.dispatchEvent(new Event("jp:human"))
+    }
+    function onGesture() {
+      gestures.forEach(function (t) { removeEventListener(t, onGesture, true) })
+      count()
+    }
+    gestures.forEach(function (t) { addEventListener(t, onGesture, { capture: true, passive: true }) })
+  })()
+</script>
+<script async src="https://cloud.umami.is/script.js" data-website-id="463d0611-811c-458b-89dc-66cc132f5038" data-domains="luxuryvilla.jpiedra.com" data-tag="demo" data-auto-pageview="false" data-before-send="umamiBeforeSend"></script>
+<script>
+  ;(function () {
+    function onClick(e) {
+      if (e.type === "auxclick" && e.button !== 1) return
+      try {
+        var a = e.target && e.target.closest && e.target.closest("a[data-landing]")
+        if (!a) return
+        window.umami?.track("demo_a_landing", { demo: "luxury-villa", posicion: a.getAttribute("data-landing"), idioma: document.documentElement.lang.slice(0, 2) })
+      } catch (err) {}
+    }
+    document.addEventListener("click", onClick, true)
+    document.addEventListener("auxclick", onClick, true)
+  })()
+</script>
 </head>
 <body>
 <main><section lang="en"><p class="n">404 · Villa Meridiana</p><h1>This room isn’t in the house.</h1><p class="s">We looked on the plan. Twice.</p><a href="/">Back to the front door</a></section></main>

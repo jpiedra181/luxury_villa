@@ -23,6 +23,7 @@ const VIEWS = [
   ['ipadpro-1366', 1366, 1024, 2, true],
   ['laptop-1280', 1280, 720, 1, false],
   ['laptop-1366', 1366, 768, 1, false],
+  ['laptop-1366-in', 1366, 657, 1, false], // the same screen inside a browser (tabs and address bar)
   ['mac-1440', 1440, 900, 2, false],
   ['fhd-1920', 1920, 1080, 1, false],
   ['qhd-2560', 2560, 1440, 1, false],
@@ -68,7 +69,7 @@ for (const [name, w, h, dpr, touch] of VIEWS) {
       }
       // blocks that must not collide
       const blocks = {
-        top: '.top', logo: '.logo', topEnd: '.top__end', hero: '.hero h1', heroSub: '.hero__sub', heroGo: '.hero__go',
+        top: '.top', logo: '.logo', topEnd: '.top__end', sig: '.sig', hero: '.hero h1', heroSub: '.hero__sub', heroGo: '.hero__go',
         card: '.card.is-active', dial: '.dial__body', acts: '.dial__acts', roomsList: '.rooms__list', roomsBar: '.rooms__bar',
         finaleIntro: '.finale.is-visible .finale__intro', finaleForm: '.finale.is-visible .enq', secret: '.secret.is-on',
       };
@@ -86,7 +87,7 @@ for (const [name, w, h, dpr, touch] of VIEWS) {
         if (r.top < -1 || r.bottom > vh + 1 || r.left < -1 || r.right > vw + 1) out.off.push(`${k} [${r.left | 0},${r.top | 0},${r.right | 0},${r.bottom | 0}]`);
       }
       const keys = Object.keys(rects);
-      const nest = new Set(['top|logo', 'top|topEnd', 'hero|heroSub', 'hero|heroGo', 'heroSub|heroGo', 'dial|acts']);
+      const nest = new Set(['top|logo', 'top|topEnd', 'top|sig', 'hero|heroSub', 'hero|heroGo', 'heroSub|heroGo', 'dial|acts']);
       for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) {
         const a = rects[keys[i]], b = rects[keys[j]];
         if (nest.has(`${keys[i]}|${keys[j]}`) || nest.has(`${keys[j]}|${keys[i]}`)) continue;

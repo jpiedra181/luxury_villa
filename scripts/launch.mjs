@@ -41,10 +41,10 @@ if (want('meta')) {
   ok(existsSync('dist/404.html'), '404.html');
 }
 
-// ---- outside links (the author's site, in the closing notice and the colophon)
+// ---- outside links (the author's 3D page, src/landing.ts: signature, closing notice, colophon, making-of)
 if (want('links')) {
   console.log('\n[links]');
-  for (const u of ['https://jpiedra.com/en/', 'https://jpiedra.com/']) {
+  for (const u of ['https://jpiedra.com/en/3d-experiences/', 'https://jpiedra.com/experiencias-3d/']) {
     try { const r = await fetch(u, { redirect: 'follow' }); ok(r.ok, `${u} → ${r.status} ${r.url !== u ? '(→ ' + r.url + ')' : ''}`); } catch (e) { ok(false, `${u} → ${e.message}`); }
   }
 }
@@ -205,7 +205,7 @@ if (want('making')) {
     const s = await page.evaluate(() => ({
       lang: document.documentElement.lang, h1: document.querySelectorAll('h1').length, h2: document.querySelectorAll('h2').length,
       imgs: [...document.images].map((i) => [i.currentSrc.split('/').pop(), i.naturalWidth, i.alt.length]),
-      js: performance.getEntriesByType('resource').filter((r) => /\.js(\?|$)/.test(r.name)).length, film: performance.getEntriesByType('resource').filter((r) => /\.mp4/.test(r.name)).length,
+      js: performance.getEntriesByType('resource').filter((r) => /\.js(\?|$)/.test(r.name) && !r.name.startsWith('https://cloud.umami.is/')).length, film: performance.getEntriesByType('resource').filter((r) => /\.mp4/.test(r.name)).length,
       kb: Math.round(performance.getEntriesByType('resource').reduce((a, r) => a + r.transferSize, 0) / 1000),
       links: [...document.querySelectorAll('a')].map((a) => [a.textContent.trim().replace(/\s+/g, ' '), a.getAttribute('href')]),
       small: [...document.querySelectorAll('a')].filter((a) => { const r = a.getBoundingClientRect(); return !a.closest('small') && (r.height < 44 || r.width < 44); }).map((a) => a.textContent.trim()),
@@ -213,7 +213,7 @@ if (want('making')) {
     }));
     ok(s.lang === lang && s.h1 === 1 && s.h2 === 7, `<html lang="${s.lang}">, ${s.h1} h1, ${s.h2} h2`);
     ok(s.imgs.length === 11 && s.imgs.every((i) => i[1] > 0 && i[2] > 15), `${s.imgs.length} pictures loaded with alt text (${[...new Set(s.imgs.map((i) => i[0].split('.').pop()))].join(', ')})`);
-    ok(s.js === 0, `no script (${s.js} JS files)`);
+    ok(s.js === 0, `no script but the statistics (${s.js} JS files)`);
     ok(s.film === 0, 'the film is not downloaded until asked for');
     ok(s.small.length === 0, 'links are at least 44 px' + (s.small.length ? ': ' + s.small.join(' | ') : ''));
     ok(!s.over, `no sideways scroll · ${s.kb} kB with every picture`);

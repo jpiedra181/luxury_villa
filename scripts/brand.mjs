@@ -10,7 +10,7 @@ for (const [f, s] of [['icon-512.png', 512], ['apple-touch-icon.png', 180]]) {
   await p.screenshot({ path: `public/${f}`, omitBackground: true });
   await p.close();
 }
-for (const [f, path, w, h, hide] of [['og.jpg', '', 1200, 630, '.dial, .top__end, .hero__go'], ['og-es.jpg', 'es/', 1200, 630, '.dial, .top__end, .hero__go'], ['stills/hero.jpg', '', 1280, 720, '#overlay']]) {
+for (const [f, path, w, h, hide] of [['og.jpg', '', 1200, 630, '.dial, .top__end, .sig, .hero__go'], ['og-es.jpg', 'es/', 1200, 630, '.dial, .top__end, .sig, .hero__go'], ['stills/hero.jpg', '', 1280, 720, '#overlay']]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   await p.goto(`http://localhost:${port}/${path}`);
   await p.waitForSelector('#loader[hidden]', { state: 'attached', timeout: 60000 });

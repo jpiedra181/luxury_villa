@@ -10,23 +10,70 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="canonical" href="/making-of/"  />
-  <link rel="alternate" hreflang="en" href="/making-of/"  />
-  <link rel="alternate" hreflang="es" href="/es/como-esta-hecho/"  />
-  <link rel="alternate" hreflang="x-default" href="/making-of/"  />
+  <link rel="canonical" href="https://luxuryvilla.jpiedra.com/making-of/"  />
+  <meta property="og:url" content="https://luxuryvilla.jpiedra.com/making-of/" />
+  <link rel="alternate" hreflang="en" href="https://luxuryvilla.jpiedra.com/making-of/"  />
+  <link rel="alternate" hreflang="es" href="https://luxuryvilla.jpiedra.com/es/como-esta-hecho/"  />
+  <link rel="alternate" hreflang="x-default" href="https://luxuryvilla.jpiedra.com/making-of/"  />
   <meta property="og:title" content="How it’s made — Villa Meridiana" />
   <meta property="og:description" content="The making of Villa Meridiana: a house you visit from first sun to last lamp, in a browser. One live sun, three baked maps and nothing drawn by hand." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Villa Meridiana" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:locale:alternate" content="es_ES" />
-  <meta property="og:image" content="/making/poster.jpg" />
+  <meta property="og:image" content="https://luxuryvilla.jpiedra.com/making/poster.jpg" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="720" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin  />
   <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin  />
   <link rel="stylesheet" crossorigin href="/assets/making-DWNiVm3P.css">
+<script>
+  ;(function () {
+    try {
+      var q = location.search
+      if (/[?&]sin-estadisticas\b/.test(q)) localStorage.setItem("umami.disabled", "1")
+      if (/[?&]con-estadisticas\b/.test(q)) localStorage.removeItem("umami.disabled")
+    } catch (e) {}
+  })()
+  window.umamiBeforeSend = function (type, payload) {
+    if (navigator.webdriver) return false
+    if (/HeadlessChrome|Lighthouse|PageSpeed|PTST|GTmetrix|Pingdom|Speedcurve|Chrome-Lighthouse/i.test(navigator.userAgent)) return false
+    return payload
+  }
+  ;(function () {
+    var gestures = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"]
+    var counted = false
+    function count() {
+      if (counted) return
+      if (!window.umami) return void setTimeout(count, 250)
+      counted = true
+      window.umami.track()
+      window.__jpHuman = true
+      document.dispatchEvent(new Event("jp:human"))
+    }
+    function onGesture() {
+      gestures.forEach(function (t) { removeEventListener(t, onGesture, true) })
+      count()
+    }
+    gestures.forEach(function (t) { addEventListener(t, onGesture, { capture: true, passive: true }) })
+  })()
+</script>
+<script async src="https://cloud.umami.is/script.js" data-website-id="463d0611-811c-458b-89dc-66cc132f5038" data-domains="luxuryvilla.jpiedra.com" data-tag="demo" data-auto-pageview="false" data-before-send="umamiBeforeSend"></script>
+<script>
+  ;(function () {
+    function onClick(e) {
+      if (e.type === "auxclick" && e.button !== 1) return
+      try {
+        var a = e.target && e.target.closest && e.target.closest("a[data-landing]")
+        if (!a) return
+        window.umami?.track("demo_a_landing", { demo: "luxury-villa", posicion: a.getAttribute("data-landing"), idioma: document.documentElement.lang.slice(0, 2) })
+      } catch (err) {}
+    }
+    document.addEventListener("click", onClick, true)
+    document.addEventListener("auxclick", onClick, true)
+  })()
+</script>
 </head>
 <body>
   <header class="top">
@@ -108,10 +155,10 @@
   <footer class="end">
     <div>
       <h2>That was the making of. The day is next door.</h2>
-      <p class="go"><a class="btn btn--solid" href="/">Step inside</a><a class="btn" href="https://jpiedra.com/en/" rel="noopener">Go to jpiedra.com <span aria-hidden="true">&nearr;</span></a></p>
+      <p class="go"><a class="btn btn--solid" href="/">Step inside</a><a class="btn" href="https://jpiedra.com/en/3d-experiences/?utm_source=demo&amp;utm_medium=referral&amp;utm_campaign=luxury-villa&amp;utm_content=making-of#contact" data-landing="making-of" rel="noopener">Want this for your development? <span aria-hidden="true">&nearr;</span></a></p>
     </div>
     <div>
-      <small>Concept, design and development: <a href="https://jpiedra.com/en/" rel="noopener">Javier Piedra</a>. 3D model: a CGTrader asset, reworked. Textures: Poly Haven and ambientCG. Type: Fraunces, Inter Tight, IBM Plex Mono. Built with Three.js, GSAP and Lenis.</small>
+      <small>Concept, design and development: <a href="https://jpiedra.com/en/3d-experiences/?utm_source=demo&amp;utm_medium=referral&amp;utm_campaign=luxury-villa&amp;utm_content=making-of#contact" data-landing="making-of" rel="noopener">Javier Piedra</a>. 3D model: a CGTrader asset, reworked. Textures: Poly Haven and ambientCG. Type: Fraunces, Inter Tight, IBM Plex Mono. Built with Three.js, GSAP and Lenis.</small>
       <small>Concept project. Villa and price are fictional.</small>
     </div>
   </footer>

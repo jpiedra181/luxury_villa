@@ -11,10 +11,11 @@
   <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <!-- canonical, og:url, og:image and hreflang become absolute at build time: SITE=https://… npm run build (vite.config.ts) -->
-  <link rel="canonical" href="/"  />
-  <link rel="alternate" hreflang="en" href="/"  />
-  <link rel="alternate" hreflang="es" href="/es/"  />
-  <link rel="alternate" hreflang="x-default" href="/"  />
+  <link rel="canonical" href="https://luxuryvilla.jpiedra.com/"  />
+  <meta property="og:url" content="https://luxuryvilla.jpiedra.com/" />
+  <link rel="alternate" hreflang="en" href="https://luxuryvilla.jpiedra.com/"  />
+  <link rel="alternate" hreflang="es" href="https://luxuryvilla.jpiedra.com/es/"  />
+  <link rel="alternate" hreflang="x-default" href="https://luxuryvilla.jpiedra.com/"  />
   <meta property="og:title" content="Villa Meridiana — For sale: one day" />
   <meta property="og:description" content="For sale: one day. The house comes with it. Walk through Villa Meridiana from first sun to last lamp, in 3D. A concept project by Javier Piedra." />
   <meta property="og:type" content="website" />
@@ -28,11 +29,57 @@
 
   <meta property="og:locale" content="en_GB" />
   <meta property="og:locale:alternate" content="es_ES" />
-  <meta property="og:image" content="/og.jpg" />
+  <meta property="og:image" content="https://luxuryvilla.jpiedra.com/og.jpg" />
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-  <script type="module" crossorigin src="/assets/main-Dgz0HhxN.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-DaErab9L.css">
-  <script>if(!/[?&]static\b/.test(location.search))for(const h of ["/assets/app-B_Ok4zpD.js","/assets/three-DCbIJ9E4.js","/assets/vendor-BbxfMyKP.js"]){const l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=h;document.head.append(l)}</script>
+  <script type="module" crossorigin src="/assets/main-thzRzMkE.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-DmFpVoVA.css">
+  <script>if(!/[?&]static\b/.test(location.search))for(const h of ["/assets/app-COyuGDlq.js","/assets/three-DCbIJ9E4.js","/assets/vendor-BbxfMyKP.js"]){const l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=h;document.head.append(l)}</script>
+<script>
+  ;(function () {
+    try {
+      var q = location.search
+      if (/[?&]sin-estadisticas\b/.test(q)) localStorage.setItem("umami.disabled", "1")
+      if (/[?&]con-estadisticas\b/.test(q)) localStorage.removeItem("umami.disabled")
+    } catch (e) {}
+  })()
+  window.umamiBeforeSend = function (type, payload) {
+    if (navigator.webdriver) return false
+    if (/HeadlessChrome|Lighthouse|PageSpeed|PTST|GTmetrix|Pingdom|Speedcurve|Chrome-Lighthouse/i.test(navigator.userAgent)) return false
+    return payload
+  }
+  ;(function () {
+    var gestures = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"]
+    var counted = false
+    function count() {
+      if (counted) return
+      if (!window.umami) return void setTimeout(count, 250)
+      counted = true
+      window.umami.track()
+      window.__jpHuman = true
+      document.dispatchEvent(new Event("jp:human"))
+    }
+    function onGesture() {
+      gestures.forEach(function (t) { removeEventListener(t, onGesture, true) })
+      count()
+    }
+    gestures.forEach(function (t) { addEventListener(t, onGesture, { capture: true, passive: true }) })
+  })()
+</script>
+<script async src="https://cloud.umami.is/script.js" data-website-id="463d0611-811c-458b-89dc-66cc132f5038" data-domains="luxuryvilla.jpiedra.com" data-tag="demo" data-auto-pageview="false" data-before-send="umamiBeforeSend"></script>
+<script>
+  ;(function () {
+    function onClick(e) {
+      if (e.type === "auxclick" && e.button !== 1) return
+      try {
+        var a = e.target && e.target.closest && e.target.closest("a[data-landing]")
+        if (!a) return
+        window.umami?.track("demo_a_landing", { demo: "luxury-villa", posicion: a.getAttribute("data-landing"), idioma: document.documentElement.lang.slice(0, 2) })
+      } catch (err) {}
+    }
+    document.addEventListener("click", onClick, true)
+    document.addEventListener("auxclick", onClick, true)
+  })()
+</script>
 </head>
 <body>
     <nav class="skips" aria-label="Shortcuts"><a class="skip" href="#finale">Skip to booking a visit</a><a class="skip" href="?static">Version without 3D (text and photos)</a></nav>

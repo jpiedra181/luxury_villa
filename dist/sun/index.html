@@ -10,6 +10,52 @@
   <script type="module" crossorigin src="/assets/sun-DFmjW0AV.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="stylesheet" crossorigin href="/assets/sun-D3Sr4l9X.css">
+<script>
+  ;(function () {
+    try {
+      var q = location.search
+      if (/[?&]sin-estadisticas\b/.test(q)) localStorage.setItem("umami.disabled", "1")
+      if (/[?&]con-estadisticas\b/.test(q)) localStorage.removeItem("umami.disabled")
+    } catch (e) {}
+  })()
+  window.umamiBeforeSend = function (type, payload) {
+    if (navigator.webdriver) return false
+    if (/HeadlessChrome|Lighthouse|PageSpeed|PTST|GTmetrix|Pingdom|Speedcurve|Chrome-Lighthouse/i.test(navigator.userAgent)) return false
+    return payload
+  }
+  ;(function () {
+    var gestures = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"]
+    var counted = false
+    function count() {
+      if (counted) return
+      if (!window.umami) return void setTimeout(count, 250)
+      counted = true
+      window.umami.track()
+      window.__jpHuman = true
+      document.dispatchEvent(new Event("jp:human"))
+    }
+    function onGesture() {
+      gestures.forEach(function (t) { removeEventListener(t, onGesture, true) })
+      count()
+    }
+    gestures.forEach(function (t) { addEventListener(t, onGesture, { capture: true, passive: true }) })
+  })()
+</script>
+<script async src="https://cloud.umami.is/script.js" data-website-id="463d0611-811c-458b-89dc-66cc132f5038" data-domains="luxuryvilla.jpiedra.com" data-tag="demo" data-auto-pageview="false" data-before-send="umamiBeforeSend"></script>
+<script>
+  ;(function () {
+    function onClick(e) {
+      if (e.type === "auxclick" && e.button !== 1) return
+      try {
+        var a = e.target && e.target.closest && e.target.closest("a[data-landing]")
+        if (!a) return
+        window.umami?.track("demo_a_landing", { demo: "luxury-villa", posicion: a.getAttribute("data-landing"), idioma: document.documentElement.lang.slice(0, 2) })
+      } catch (err) {}
+    }
+    document.addEventListener("click", onClick, true)
+    document.addEventListener("auxclick", onClick, true)
+  })()
+</script>
 </head>
 <body>
   <main id="sky">

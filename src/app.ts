@@ -94,7 +94,7 @@ export async function start(loader: Loader): Promise<void> {
   (document.getElementById('overlay') as HTMLElement).append(secret);
   let staring = 0;
   let found = false;
-  const later = [...document.querySelectorAll<HTMLElement>('.top__end, .hero__go, .dial, .rooms')];
+  const later = [...document.querySelectorAll<HTMLElement>('.top__end, .sig, .hero__go, .dial, .rooms')];
   for (const e of later) e.inert = true; // until the reveal
   bindKeys(sc);
   initPointer();

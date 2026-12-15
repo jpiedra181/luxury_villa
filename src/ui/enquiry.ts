@@ -1,17 +1,18 @@
-import { content } from '../content';
+import { content, locale } from '../content';
+import { landingAttrs } from '../landing';
 
 /**
  * Closing enquiry, written as one sentence ("My name is … I would like to see the villa at 19:20 …"). In the tour the hour is
  * a list and the sundial at once: picking one moves the sun (and the light of the room), dragging the sun changes the sentence; asking
  * for it puts the last lamp out. It behaves like a real form (validation, sending state), but nothing leaves the page: submitting opens a native <dialog>
- * explaining the project is fictional, with the author's credit and link.
+ * explaining the project is fictional, with the author's credit and the link to his 3D page (landing.ts, `revelacion`).
  * `lock` freezes the page scroll while the dialog is open; `lights(false)` dims the room.
  */
 /** hours offered for the visit: first sun to last lamp */
 const VISITS = Array.from({ length: 16 }, (_, i) => `${String(i + 7).padStart(2, '0')}:00`);
 export interface EnquiryApi { hour(text: string): void }
 export function createEnquiry(host: HTMLElement, lock: (on: boolean) => void = () => {}, live?: { lights(on: boolean): void; pickHour(min: number): void }): EnquiryApi {
-  const { enquiry: q, demo, author } = content;
+  const { enquiry: q, demo, author, ui } = content;
   const field = (name: string, type: string, label: string, ac: string): string =>
     `<span class="enq__f"><input name="${name}" type="${type}" autocomplete="${ac}" required placeholder="${label}" aria-label="${label[0].toUpperCase() + label.slice(1)}" aria-describedby="enq-err-${name}" size="${label.length}" /></span>`;
   const when = `<select name="light" aria-label="${q.light}">${VISITS.map((t) => `<option${t === '19:00' ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
@@ -31,13 +32,15 @@ export function createEnquiry(host: HTMLElement, lock: (on: boolean) => void = (
   dialog.className = 'demo';
   dialog.setAttribute('aria-labelledby', 'demo-title');
   dialog.setAttribute('data-lenis-prevent', '');
-  const authorLink = `<a href="${author.url}" target="_blank" rel="noopener">${author.name}</a>`;
+  const to = landingAttrs(locale, 'revelacion');
+  const newTab = `<span class="sr-only"> ${ui.newTab}</span>`;
+  const authorLink = `<a ${to} target="_blank" rel="noopener">${author.name}${newTab}</a>`;
   dialog.innerHTML = `<div class="demo__box"><p class="eyebrow">${demo.eyebrow}</p>
     <h2 id="demo-title">${demo.title}</h2>
     <p>${demo.body.replace('{author}', authorLink)}</p>
     <p class="demo__note">${demo.note}</p>
     <div class="demo__actions">
-      <a class="btn btn--solid" href="${author.url}" target="_blank" rel="noopener">${demo.link.replace('{site}', author.site)} <span aria-hidden="true">&nearr;</span></a>
+      <a class="btn btn--solid" ${to} target="_blank" rel="noopener">${demo.link} <span aria-hidden="true">&nearr;</span>${newTab}</a>
       <button type="button" class="btn" data-close>${demo.close}</button>
     </div></div>`;
   document.body.append(dialog);

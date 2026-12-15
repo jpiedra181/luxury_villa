@@ -1,9 +1,10 @@
 import type { Content } from '../content/en';
 import type { Block, Fig, Making } from '../content/making.en';
+import { landingAttrs } from '../landing';
 
 /**
  * The making-of page, as strings: it is written into making-of/index.html and es/como-esta-hecho/index.html when Vite reads them
- * (vite.config.ts, `pages`). A document page: no script, no 3D; the copy is content/making.*.ts, the look is styles/making.css.
+ * (vite.config.ts, `pages`). A document page: no script of its own (only the statistics, src/analytics.ts), no 3D; the copy is content/making.*.ts, the look is styles/making.css.
  */
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /** copy with `**strong**` marks */
@@ -68,7 +69,8 @@ export function makingBody(m: Making, other: Making, site: Content, lang: 'en' |
     const href = l === lang ? m.path : other.path;
     return `<a href="${href}" hreflang="${l}" lang="${l}" aria-label="${l.toUpperCase()}, ${l === 'en' ? 'English' : 'Español'}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`;
   }).join('');
-  const who = `<a href="${site.author.url}" rel="noopener">${esc(site.author.name)}</a>`;
+  const to = landingAttrs(lang, 'making-of'); // the author's 3D page (landing.ts); same tab, as every link of this page
+  const who = `<a ${to} rel="noopener">${esc(site.author.name)}</a>`;
   return `<header class="top">
     <a class="logo" href="${m.home}" aria-label="${esc(m.nav.home)}">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 21a7.5 7.5 0 0 1 15 0" /><path d="M2.5 21h27M16 5.5v4" /></svg><span>Meridiana</span>
@@ -95,7 +97,7 @@ export function makingBody(m: Making, other: Making, site: Content, lang: 'en' |
   <footer class="end">
     <div>
       <h2>${esc(m.end.title)}</h2>
-      <p class="go"><a class="btn btn--solid" href="${m.home}">${esc(m.end.go)}</a><a class="btn" href="${site.author.url}" rel="noopener">${esc(site.demo.link.replace('{site}', site.author.site))} <span aria-hidden="true">&nearr;</span></a></p>
+      <p class="go"><a class="btn btn--solid" href="${m.home}">${esc(m.end.go)}</a><a class="btn" ${to} rel="noopener">${esc(site.demo.link)} <span aria-hidden="true">&nearr;</span></a></p>
     </div>
     <div>
       <small>${esc(m.end.by).replace('{author}', who)} ${esc(site.colophon.credits)}</small>

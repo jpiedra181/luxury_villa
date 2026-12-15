@@ -25,14 +25,20 @@ export interface Content {
     submit: string; sending: string; sentence: string; hint: string;
     errors: { name: string; email: string };
   };
-  /** notice shown on submit: fictional project, author credit + link */
+  /** notice shown on submit: fictional project, author credit + link. `link` = the button to the author's 3D page (landing.ts), here,
+   *  in the colophon, in the signature and on the making-of page: it names who it is for */
   demo: { eyebrow: string; title: string; body: string; note: string; link: string; close: string };
-  author: { name: string; url: string; site: string };
+  /** the author; every link to his site goes to his 3D page, built in landing.ts */
+  author: { name: string };
+  /** the signature always on screen in the visit (ui/header.ts): {author} = the name; its call is `demo.link` */
+  sig: { by: string };
   ui: {
     stop: string; of: string; prev: string; next: string; loading: string; slow: string;
     /** logo link · list of rooms · viewing button · language switch · sound */
     home: string; rooms: string; visit: string; visitShort: string; lang: string; soundOn: string; soundOff: string;
     close: string; skips: string; skip: string; plain: string; back3d: string; keys: string;
+    /** said after a link that opens a new tab (only to a screen reader: the ↗ shows it) */
+    newTab: string;
     /** slow line: the visit waits at the front door for the furniture */
     door: string;
     /** sunset stop: the countdown to the sun going down ({t} = mm:ss) */
@@ -101,10 +107,11 @@ export const en: Content = {
     title: 'The house doesn’t exist.',
     body: 'And your email went nowhere. What does exist is {author}, who made all this to show how a house gets sold before the first brick is laid. If you sell houses, you know who to write to.',
     note: 'Nothing you typed was sent or stored.',
-    link: 'Go to {site}',
+    link: 'Want this for your development?',
     close: 'Back to the villa',
   },
-  author: { name: 'Javier Piedra', url: 'https://jpiedra.com/en/', site: 'jpiedra.com' },
+  author: { name: 'Javier Piedra' },
+  sig: { by: 'Made by {author}' },
   ui: {
     stop: 'Room',
     of: 'of',
@@ -127,6 +134,7 @@ export const en: Content = {
     plain: 'Version without 3D (text and photos)',
     back3d: 'See it in 3D',
     keys: 'Arrow keys move between rooms; Home and End go to the first and the last.',
+    newTab: '(opens in a new tab)',
     nogl: 'This browser can’t show the 3D visit (it needs WebGL 2), so here is the house in photos. A recent Chrome, Edge, Firefox or Safari shows it all.',
     error: 'The 3D visit could not start on this device, so here is the house in photos. Reloading the page may help.',
     noscript: 'The 3D visit needs JavaScript and WebGL 2.',
